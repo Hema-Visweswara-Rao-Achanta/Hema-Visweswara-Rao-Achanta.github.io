@@ -40,18 +40,57 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // CUSTOM CURSOR GLOW
-    const cursorGlow = document.querySelector(".cursor-glow");
+    // CUSTOM INTERACTIVE CURSOR
 
-    if (
-        cursorGlow &&
-        window.matchMedia("(pointer: fine)").matches
-    ) {
-        window.addEventListener("pointermove", event => {
-            cursorGlow.style.left = `${event.clientX}px`;
-            cursorGlow.style.top = `${event.clientY}px`;
-        }, { passive: true });
+const customCursor = document.querySelector(".custom-cursor");
+
+if (
+    customCursor &&
+    window.matchMedia("(pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    let cursorX = mouseX;
+    let cursorY = mouseY;
+
+    document.addEventListener("mousemove", event => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        customCursor.style.opacity = "1";
+    });
+
+    function animateCursor() {
+        cursorX += (mouseX - cursorX) * 0.18;
+        cursorY += (mouseY - cursorY) * 0.18;
+
+        customCursor.style.left = `${cursorX}px`;
+        customCursor.style.top = `${cursorY}px`;
+
+        requestAnimationFrame(animateCursor);
     }
+
+    animateCursor();
+
+    document.querySelectorAll("a, button, .focus-card, .project-card").forEach(item => {
+        item.addEventListener("mouseenter", () => {
+            customCursor.classList.add("hovering");
+        });
+
+        item.addEventListener("mouseleave", () => {
+            customCursor.classList.remove("hovering");
+        });
+    });
+
+    document.addEventListener("mouseleave", () => {
+        customCursor.style.opacity = "0";
+    });
+
+    document.addEventListener("mouseenter", () => {
+        customCursor.style.opacity = "1";
+    });
+}
 
 
     // GSAP ANIMATIONS
