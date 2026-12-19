@@ -1471,96 +1471,226 @@ button {
         border-color 0.35s ease,
         box-shadow 0.35s ease;
 }
-/* UPDATED HERO DESIGN */
 
+/* =========================================================
+   FINAL VISUAL REFINEMENTS — HERO, FOOTER, EXPERIENCE
+   ========================================================= */
+
+/* Keep the hero balanced on desktop and mobile. */
 .hero {
-    min-height: 780px;
-    height: 100vh;
-    padding-top: 135px;
-    padding-bottom: 90px;
+    min-height: 760px;
+    height: auto;
+    max-height: none;
+    padding-top: 145px;
+    padding-bottom: 95px;
+    justify-content: center;
 }
 
 .hero-top {
-    margin-bottom: 85px;
-    gap: 35px;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 68px;
 }
 
-.profile-frame {
-    width: 175px !important;
-    height: 175px !important;
-    padding: 6px;
-    box-shadow:
-        0 0 0 8px rgba(255, 99, 56, 0.07),
-        0 0 45px rgba(255, 99, 56, 0.18);
+.hero-top .profile-frame {
+    width: 135px;
+    height: 135px;
+    padding: 5px;
 }
 
-.profile-photo {
+.hero-top .profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     object-position: center 25%;
 }
 
 .hero-heading {
     width: 100%;
+    max-width: 1450px;
+    overflow: visible;
+    margin: 0;
 }
 
-.first-name {
-    font-size: clamp(3.5rem, 9.3vw, 9rem) !important;
-    line-height: 1.05;
+/* One-line name on normal desktop widths; never crop the text. */
+.hero-heading .first-name {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-family: var(--sans);
+    font-size: clamp(44px, 6.1vw, 88px);
+    line-height: 1.08;
     letter-spacing: -0.075em;
-    white-space: normal;
-    max-width: 1150px;
-    overflow-wrap: normal;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: visible;
+    margin: 0;
 }
 
 .hero-bottom {
-    margin-top: 45px;
+    margin-top: 38px;
 }
 
-@media (max-width: 700px) {
-    .hero {
-        min-height: 720px;
-        height: auto;
-    }
-
-    .hero-top {
-        margin-bottom: 65px;
-        gap: 20px;
-    }
-
-    .profile-frame {
-        width: 115px !important;
-        height: 115px !important;
-    }
-
-    .first-name {
-        font-size: clamp(3rem, 12vw, 5rem) !important;
-        letter-spacing: -0.065em;
-    }
+/* More deliberate experience logo layout. */
+.company-heading {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 22px;
 }
+
+.company-logo {
+    width: 132px;
+    height: 76px;
+    flex: 0 0 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.company-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Footer supports the full legal name without squeezing the layout. */
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+}
+
 .footer-main {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 24px;
     flex-wrap: wrap;
 }
 
 .footer-full-name {
     font-family: var(--sans);
-    font-size: clamp(0.9rem, 2vw, 1.5rem);
+    font-size: clamp(0.9rem, 1.7vw, 1.35rem);
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.035em;
+    line-height: 1.4;
     color: var(--cream);
     text-align: center;
 }
 
+.footer-bottom {
+    width: 100%;
+}
+
+/* Tablet and smaller laptop screens. */
+@media (max-width: 1000px) {
+    .hero {
+        min-height: 720px;
+        padding-top: 130px;
+    }
+
+    .hero-heading .first-name {
+        font-size: clamp(42px, 7.2vw, 72px);
+    }
+
+    .hero-top {
+        margin-bottom: 58px;
+    }
+}
+
+/* Mobile layout. */
 @media (max-width: 700px) {
-    .footer-main {
-        flex-direction: column;
+    .hero {
+        min-height: 720px;
+        padding: 125px 6% 85px;
+    }
+
+    .hero-top {
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 58px;
+    }
+
+    .hero-top .profile-frame {
+        width: 100px;
+        height: 100px;
+        flex-basis: 100px;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.58rem;
+        letter-spacing: 1px;
+        line-height: 1.7;
+    }
+
+    .hero-heading .first-name {
+        font-size: clamp(40px, 10.5vw, 66px);
+        line-height: 1.08;
+        letter-spacing: -0.07em;
+        white-space: normal;
+        overflow-wrap: normal;
+    }
+
+    .hero-bottom {
+        margin-top: 30px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .company-heading {
         align-items: flex-start;
+        gap: 14px;
+    }
+
+    .company-logo {
+        width: 96px;
+        height: 62px;
+        flex-basis: 96px;
+        padding: 9px;
+    }
+
+    .experience-details h3 {
+        font-size: 1.35rem;
+    }
+
+    .footer {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .footer-main {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
     }
 
     .footer-full-name {
         text-align: left;
         font-size: 0.95rem;
+        overflow-wrap: anywhere;
+    }
+
+    .back-top {
+        text-align: left;
+    }
+}
+
+/* Very narrow phones. */
+@media (max-width: 380px) {
+    .hero-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero-heading .first-name {
+        font-size: 40px;
     }
 }
