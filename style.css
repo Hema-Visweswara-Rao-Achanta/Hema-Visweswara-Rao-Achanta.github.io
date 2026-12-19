@@ -1402,3 +1402,72 @@ button {
         background: rgba(255, 101, 59, 0.08);
     }
 }
+
+/* Richer atmospheric background */
+
+.hero {
+    background:
+        radial-gradient(
+            ellipse at 76% 43%,
+            rgba(139, 54, 26, 0.30),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 18% 82%,
+            rgba(69, 49, 33, 0.12),
+            transparent 42%
+        ),
+        #0c0c0b;
+}
+
+/* More refined cards */
+
+.focus-card,
+.project-card,
+.education-card {
+    border-color: rgba(255, 255, 255, 0.09);
+    transition:
+        border-color 0.4s ease,
+        background 0.4s ease,
+        transform 0.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.focus-card:hover,
+.project-card:hover,
+.education-card:hover {
+    border-color: rgba(255, 101, 59, 0.5);
+    background: #1b1916;
+    transform: translateY(-7px);
+}
+
+/* More deliberate section headings */
+
+.section-heading {
+    max-width: 1050px;
+    letter-spacing: -0.07em;
+}
+
+.section-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Subtle image treatment */
+
+.story-image {
+    filter: saturate(0.85) contrast(1.04);
+}
+
+.story-image-wrap {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Smooth button interaction */
+
+.button {
+    transition:
+        transform 0.35s cubic-bezier(.2,.8,.2,1),
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
