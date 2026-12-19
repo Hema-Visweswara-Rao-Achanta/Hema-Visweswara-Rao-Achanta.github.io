@@ -1332,3 +1332,11 @@ button {
     }
 
 }
+.navbar.scrolled {
+    position: fixed;
+    height: 78px;
+    background: rgba(16, 16, 15, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s ease;
+}
